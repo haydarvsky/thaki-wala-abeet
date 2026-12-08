@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ذكي ولا عبيط؟ — تحدّي الـ١٠ أسئلة</title>
+<meta name="description" content="١٠ أسئلة عبيطة تكشف حقيقتك… والساعة تحسب عليك!">
+<meta property="og:title" content="ذكي ولا عبيط؟ 🤪">
+<meta property="og:description" content="١٠ أسئلة عبيطة تكشف حقيقتك… والساعة تحسب عليك!">
+<meta name="theme-color" content="#FFD23F">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤪</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sun:#FFD23F; --ink:#1B1B1F; --paper:#FFFDF5; --pink:#FF5C8A; --teal:#1EC8A5;
+    --sky:#5AB8FF; --orange:#FF8A3D; --shadow:6px 6px 0 var(--ink);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    font-family:"Rubik",system-ui,sans-serif;color:var(--ink);background:var(--sun);
+    background-image:radial-gradient(var(--ink) 1.2px,transparent 1.4px);background-size:22px 22px;
+    background-position:0 0;min-height:100dvh;display:flex;align-items:center;justify-content:center;
+    padding:20px 16px calc(20px + env(safe-area-inset-bottom));overflow-x:hidden;
+  }
+  .app{width:100%;max-width:520px;position:relative}
+  .screen{display:none;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+  .screen.on{display:block}
+  @keyframes pop{from{transform:scale(.85) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}
+
+  .card{background:var(--paper);border:3px solid var(--ink);border-radius:22px;box-shadow:var(--shadow);padding:26px 22px}
+  h1,.display{font-family:"Lalezar",sans-serif;font-weight:400;line-height:1.05}
+
+  /* ---------- start ---------- */
+  .hero{text-align:center;position:relative}
+  .hero .badge{display:inline-block;background:var(--pink);color:#fff;border:3px solid var(--ink);border-radius:999px;
+    padding:4px 14px;font-weight:800;font-size:14px;transform:rotate(-4deg);box-shadow:3px 3px 0 var(--ink);margin-bottom:14px}
+  .hero h1{font-size:clamp(52px,15vw,78px);letter-spacing:-.5px}
+  .hero h1 .q{color:var(--pink);display:inline-block;animation:wobble 2.4s ease-in-out infinite}
+  @keyframes wobble{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(10deg) translateY(-4px)}}
+  .hero p{font-size:17px;margin:10px 0 22px;line-height:1.7}
+  .face{font-size:64px;display:block;margin-bottom:4px;animation:bob 1.8s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-8px) rotate(6deg)}}
+  .rules{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+  .rules span{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:6px 10px;font-size:14px;font-weight:600}
+  label.lbl{display:block;font-weight:800;margin-bottom:8px;text-align:right}
+  input[type=text]{width:100%;font:inherit;font-size:20px;font-weight:600;padding:14px 16px;border:3px solid var(--ink);
+    border-radius:16px;background:#fff;outline:none;transition:transform .15s, box-shadow .15s;text-align:right}
+  input[type=text]:focus{box-shadow:4px 4px 0 var(--sky);transform:translate(-2px,-2px)}
+  .err{color:var(--pink);font-weight:800;font-size:14px;min-height:22px;margin-top:6px;text-align:right}
+
+  .btn{display:block;width:100%;font-family:"Lalezar",sans-serif;font-size:26px;padding:14px 18px 10px;margin-top:14px;
+    border:3px solid var(--ink);border-radius:18px;background:var(--teal);color:var(--ink);cursor:pointer;
+    box-shadow:5px 5px 0 var(--ink);transition:transform .1s, box-shadow .1s}
+  .btn:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--ink)}
+  .btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+  .btn.alt{background:#fff;font-size:22px}
+  .btn.pink{background:var(--pink);color:#fff}
+
+  /* ---------- quiz ---------- */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+  .chip{background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:6px 12px;font-weight:800;
+    box-shadow:3px 3px 0 var(--ink);display:flex;align-items:center;gap:6px;font-size:16px;white-space:nowrap}
+  .chip.timer{font-variant-numeric:tabular-nums;font-family:"Rubik",monospace;min-width:104px;justify-content:center}
+  .chip.timer.hot{background:var(--orange)}
+  .player{overflow:hidden;text-overflow:ellipsis;max-width:46%}
+  .progress{height:16px;border:3px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden;margin-bottom:18px;box-shadow:3px 3px 0 var(--ink)}
+  .progress i{display:block;height:100%;width:0;background:repeating-linear-gradient(-45deg,var(--pink) 0 10px,#ff86a9 10px 20px);
+    border-left:3px solid var(--ink);transition:width .5s cubic-bezier(.3,1.3,.5,1)}
+  .qnum{font-family:"Lalezar",sans-serif;font-size:20px;color:var(--pink);margin-bottom:4px}
+  .qtext{font-size:clamp(21px,5.6vw,25px);font-weight:800;line-height:1.55;margin-bottom:18px}
+  .qemoji{float:left;font-size:44px;margin:-6px 0 0 4px;transform:rotate(-8deg)}
+  .opts{display:grid;gap:12px}
+  .opt{font:inherit;font-size:18px;font-weight:600;text-align:right;padding:14px 16px;border:3px solid var(--ink);border-radius:16px;
+    background:#fff;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .1s, box-shadow .1s, background .2s;
+    display:flex;align-items:center;gap:12px;color:var(--ink)}
+  .opt b{flex:none;width:34px;height:34px;border:2.5px solid var(--ink);border-radius:10px;display:grid;place-items:center;
+    font-family:"Lalezar",sans-serif;font-size:20px;background:var(--sun);font-weight:400;padding-top:3px}
+  .opt:hover:not([disabled]){transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);background:#FFF6D6}
+  .opt:active:not([disabled]){transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+  .opt[disabled]{cursor:default}
+  .opt.right{background:var(--teal);animation:jump .5s}
+  .opt.wrong{background:var(--pink);color:#fff;animation:shake .45s}
+  .opt.dim{opacity:.45}
+  @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+  @keyframes jump{40%{transform:translateY(-8px) scale(1.03)}}
+  .feedback{margin-top:16px;border:3px dashed var(--ink);border-radius:16px;padding:12px 14px;font-weight:600;line-height:1.6;
+    display:none;background:#fff}
+  .feedback.on{display:block;animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+  .feedback strong{font-family:"Lalezar",sans-serif;font-size:22px;font-weight:400;display:block}
+
+  /* ---------- result ---------- */
+  .result{text-align:center}
+  .result .big{font-size:84px;display:block;animation:bob 1.6s ease-in-out infinite}
+  .result .hello{font-weight:800;font-size:18px;margin-top:6px}
+  .result h2{font-family:"Lalezar",sans-serif;font-weight:400;font-size:clamp(40px,11vw,54px);margin:6px 0 4px;color:var(--pink);
+    -webkit-text-stroke:1.5px var(--ink)}
+  .result .roast{font-size:17px;line-height:1.7;margin-bottom:18px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px}
+  .stat{border:3px solid var(--ink);border-radius:16px;padding:12px 8px 8px;box-shadow:4px 4px 0 var(--ink)}
+  .stat:nth-child(1){background:var(--sky)} .stat:nth-child(2){background:var(--sun)}
+  .stat .v{font-family:"Lalezar",sans-serif;font-size:40px;line-height:1;direction:ltr}
+  .stat .k{font-weight:800;font-size:14px;margin-top:4px}
+  .board{margin-top:18px;text-align:right}
+  .board h3{font-family:"Lalezar",sans-serif;font-weight:400;font-size:22px;margin-bottom:8px}
+  .board ol{list-style:none;display:grid;gap:6px}
+  .board li{display:flex;justify-content:space-between;gap:8px;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 12px;font-weight:600;font-size:15px}
+  .board li.me{background:#FFF0B3}
+  .board li span:last-child{direction:ltr;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;
+    padding:10px 18px;border-radius:12px;font-weight:600;transition:transform .3s;z-index:20}
+  .toast.on{transform:translateX(-50%) translateY(0)}
+  footer{text-align:center;margin-top:18px;font-size:13px;font-weight:600;opacity:.75}
+
+  /* confetti */
+  .cf{position:fixed;top:-20px;width:10px;height:14px;z-index:30;pointer-events:none;border:1.5px solid var(--ink);border-radius:2px}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="app">
+
+  <!-- ===== START ===== -->
+  <section class="screen on" id="s-start">
+    <div class="card hero">
+      <span class="badge">تحدّي الـ١٠ أسئلة ⏱️</span>
+      <span class="face">🤪</span>
+      <h1>ذكي ولا <span class="q">عبيط؟</span></h1>
+      <p>عشرة أسئلة <b>عبيطة</b> بس فيها لعب عيال… أول ما تبدأ تشتغل الساعة وتحسب عليك كل ثانية، لا تفكّر كثير 😏</p>
+      <div class="rules"><span>🧠 ١٠ أسئلة</span><span>⏱️ الوقت يُحسب</span><span>🏆 نتيجة فاضحة</span></div>
+      <form id="start-form" autocomplete="off">
+        <label class="lbl" for="name">شنو اسمك يا بطل؟</label>
+        <input type="text" id="name" maxlength="20" placeholder="اكتب اسمك هنا…">
+        <div class="err" id="err"></div>
+        <button class="btn" type="submit">يلا نبدأ! 🚀</button>
+      </form>
+    </div>
+    <footer>نصيحة: اقرأ السؤال زين… الفخ دايماً في التفاصيل 👀</footer>
+  </section>
+
+  <!-- ===== QUIZ ===== -->
+  <section class="screen" id="s-quiz">
+    <div class="topbar">
+      <div class="chip player" id="who">🙂</div>
+      <div class="chip timer" id="timer">⏱️ 00:00.0</div>
+    </div>
+    <div class="progress"><i id="bar"></i></div>
+    <div class="card">
+      <div class="qnum" id="qnum"></div>
+      <div class="qtext"><span class="qemoji" id="qemoji"></span><span id="qtext"></span></div>
+      <div class="opts" id="opts"></div>
+      <div class="feedback" id="fb"></div>
+      <button class="btn" id="next" style="display:none">السؤال اللي بعده ←</button>
+    </div>
+  </section>
+
+  <!-- ===== RESULT ===== -->
+  <section class="screen" id="s-result">
+    <div class="card result">
+      <span class="big" id="r-emoji"></span>
+      <div class="hello" id="r-hello"></div>
+      <h2 id="r-title"></h2>
+      <p class="roast" id="r-roast"></p>
+      <div class="stats">
+        <div class="stat"><div class="v" id="r-score"></div><div class="k">الإجابات الصح</div></div>
+        <div class="stat"><div class="v" id="r-time"></div><div class="k">الوقت المستغرق</div></div>
+      </div>
+      <div class="row">
+        <button class="btn pink" id="share">شارك وتحدّى 📣</button>
+        <button class="btn alt" id="again">أعيد المحاولة 🔁</button>
+      </div>
+      <div class="board">
+        <h3>🏆 لوحة الأبطال (على هذا الجهاز)</h3>
+        <ol id="board"></ol>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const QUESTIONS = [
+  { e:"📅", q:"كم شهر في السنة فيه ٢٨ يوم؟", o:["شهر واحد بس","شهرين","كل الشهور ١٢","ولا شهر"], a:2,
+    yes:"صح! كل الشهور فيها ٢٨ يوم… وزيادة 😎", no:"كل الشهور فيها ٢٨ يوم يا حبيبي! فبراير مو لحاله 😂" },
+  { e:"🏃", q:"في سباق جري، تجاوزت اللي في المركز الثاني… في أي مركز صرت؟", o:["الأول","الثاني","الثالث","طلعت من السباق"], a:1,
+    yes:"بالضبط! أخذت مكانه، يعني صرت الثاني 🥈", no:"تجاوزت الثاني يعني أخذت مكانه… أنت الثاني مو الأول 🏃‍♂️💨" },
+  { e:"⚖️", q:"أيهما أثقل: كيلو حديد ولا كيلو قطن؟", o:["الحديد طبعاً","القطن","نفس الوزن","حسب الجو"], a:2,
+    yes:"كيلو هو كيلو، ما يفرق 💪", no:"الاثنين كيلو! الميزان ما يجامل أحد ⚖️" },
+  { e:"🕳️", q:"شنو الشيء اللي كل ما أخذت منه… كبر؟", o:["الراتب","الحفرة","الكيكة","المشاكل"], a:1,
+    yes:"الحفرة! كل ما حفرت كبرت 🕳️", no:"الحفرة! (والمشاكل بعد… بس مو هذا الجواب 😅)" },
+  { e:"🐓", q:"ديك باض فوق سطح البيت… وين بتطيح البيضة؟", o:["يمين البيت","يسار البيت","في الحوش","الديك ما يبيض!"], a:3,
+    yes:"عليك نور! الديك ما يبيض أصلاً 🐓", no:"يا رجل… الديك ما يبيض 🤦‍♂️ الدجاجة تبيض" },
+  { e:"👪", q:"أم أحمد عندها ٣ عيال: سعد، وسعيد، و…؟", o:["سعود","أحمد","مسعود","سعيدان"], a:1,
+    yes:"أحمد! مكتوب في السؤال من البداية 😏", no:"أحمد يا ذكي! هي «أم أحمد» 😂" },
+  { e:"➖", q:"كم مرة تقدر تطرح ٥ من ٢٥؟", o:["٥ مرات","مرة وحدة بس","٢٠ مرة","ما لها نهاية"], a:1,
+    yes:"مرة وحدة! بعدها صارت ٢٠ مو ٢٥ 🧠", no:"مرة وحدة بس… بعدها ما عادت ٢٥ صارت ٢٠ 🤓" },
+  { e:"🪮", q:"شنو الشيء اللي عنده أسنان… بس ما يعض؟", o:["التمساح الطيب","المشط","الجدّة","السحّاب"], a:1,
+    yes:"المشط! أسنانه كثيرة ونيته طيبة 🪮", no:"المشط! أسنان بلا عضّ 😁" },
+  { e:"💊", q:"الدكتور عطاك ٣ حبوب، كل نص ساعة حبّة… متى تخلص؟", o:["ساعة ونص","ساعة وحدة","ساعتين","نص ساعة"], a:1,
+    yes:"ساعة! الأولى الحين، والثانية بعد نص، والثالثة بعد ساعة ⏰", no:"ساعة وحدة! أول حبة تاخذها على طول 💊" },
+  { e:"☁️", q:"شنو اللي يمشي بلا رجول… ويبكي بلا عيون؟", o:["السحاب","الموظف يوم الأحد","الماي","الساعة"], a:0,
+    yes:"السحاب! يمشي ويمطر ☁️🌧️", no:"السحاب! (الموظف يوم الأحد قريب بس لا 😂)" }
+];
+
+const RANKS = [
+  { min:10, e:"🧠", t:"عبقري زمانه!", r:"ولا غلطة؟! إنت أكيد قريت الأسئلة قبل… ولا أنت فعلاً عبقري 👑" },
+  { min:8,  e:"😎", t:"ذكي ومرتاح", r:"مستوى محترم! كم فخ طاح فيه بس نسامحك 😏" },
+  { min:6,  e:"🙂", t:"نص نص", r:"ذكاء موجود… بس يبيله شحن شوي 🔋" },
+  { min:4,  e:"🤨", t:"عبيط بدرجة مبتدئ", r:"الفخاخ أكلتك أكل! جرّب مرة ثانية وركّز 👀" },
+  { min:0,  e:"🤪", t:"عبيط رسمي!", r:"مبروك! حصلت على شهادة العباطة المعتمدة 🎓 لا تزعل، الحياة حلوة" }
+];
+
+const $ = s => document.getElementById(s);
+const toArabic = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+let player="", idx=0, score=0, order=[], t0=0, tick=null, elapsed=0, lastRun=null;
+
+// ---------- sound ----------
+let ac=null;
+function beep(freqs, dur=.12, type="square"){
+  try{
+    ac = ac || new (window.AudioContext||window.webkitAudioContext)();
+    freqs.forEach((f,i)=>{
+      const o=ac.createOscillator(), g=ac.createGain(), t=ac.currentTime+i*dur;
+      o.type=type; o.frequency.value=f; g.gain.setValueAtTime(.08,t); g.gain.exponentialRampToValueAtTime(.001,t+dur);
+      o.connect(g).connect(ac.destination); o.start(t); o.stop(t+dur);
+    });
+  }catch(e){}
+}
+
+function show(id){ document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on", s.id===id)); window.scrollTo({top:0,behavior:"smooth"}); }
+function fmt(ms){ const s=ms/1000, m=Math.floor(s/60), r=(s%60).toFixed(1).padStart(4,"0"); return `${String(m).padStart(2,"0")}:${r}`; }
+function shuffle(a){ a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+$("start-form").addEventListener("submit", e=>{
+  e.preventDefault();
+  const n=$("name").value.trim();
+  if(n.length<2){ $("err").textContent="اكتب اسمك أول… حتى العبيط له اسم 😅"; $("name").focus(); beep([180],.2,"sawtooth"); return; }
+  $("err").textContent=""; player=n; start();
+});
+
+function start(){
+  idx=0; score=0; order=shuffle(QUESTIONS.map((_,i)=>i));
+  $("who").textContent="🙂 "+player;
+  show("s-quiz"); render();
+  t0=performance.now(); clearInterval(tick);
+  tick=setInterval(()=>{ elapsed=performance.now()-t0; $("timer").textContent="⏱️ "+fmt(elapsed); $("timer").classList.toggle("hot", elapsed>60000); },100);
+  beep([523,659,784],.09);
+}
+
+function render(){
+  const Q=QUESTIONS[order[idx]];
+  $("qnum").textContent=`سؤال ${toArabic(idx+1)} من ١٠`;
+  $("qemoji").textContent=Q.e; $("qtext").textContent=Q.q;
+  $("bar").style.width=(idx/QUESTIONS.length*100)+"%";
+  $("fb").className="feedback"; $("next").style.display="none";
+  const box=$("opts"); box.innerHTML="";
+  const letters=["أ","ب","ج","د"];
+  Q.o.forEach((txt,i)=>{
+    const b=document.createElement("button"); b.className="opt"; b.type="button";
+    b.innerHTML=`<b>${letters[i]}</b><span></span>`; b.querySelector("span").textContent=txt;
+    b.onclick=()=>answer(i,b); box.appendChild(b);
+  });
+}
+
+function answer(i,btn){
+  const Q=QUESTIONS[order[idx]], ok=i===Q.a, all=[...$("opts").children];
+  all.forEach((b,j)=>{ b.disabled=true; if(j===Q.a) b.classList.add("right"); else if(b!==btn) b.classList.add("dim"); });
+  if(!ok) btn.classList.add("wrong");
+  if(ok){ score++; beep([660,880],.1); confetti(18); } else beep([220,160],.18,"sawtooth");
+  const fb=$("fb");
+  fb.innerHTML=`<strong>${ok?"✅ برافو عليك!":"❌ طحت في الفخ!"}</strong>`;
+  fb.append(ok?Q.yes:Q.no); fb.classList.add("on");
+  $("bar").style.width=((idx+1)/QUESTIONS.length*100)+"%";
+  const last=idx===QUESTIONS.length-1;
+  if(last){ clearInterval(tick); elapsed=performance.now()-t0; $("timer").textContent="⏱️ "+fmt(elapsed); }
+  $("next").textContent= last ? "شوف النتيجة 🥁" : "السؤال اللي بعده ←";
+  $("next").style.display="block"; $("next").focus({preventScroll:true});
+}
+
+$("next").onclick=()=>{ if(idx<QUESTIONS.length-1){ idx++; render(); } else finish(); };
+
+function finish(){
+  const rank=RANKS.find(r=>score>=r.min);
+  $("r-emoji").textContent=rank.e; $("r-title").textContent=rank.t; $("r-roast").textContent=rank.r;
+  $("r-hello").textContent=`يا ${player}…`;
+  $("r-score").textContent=`${score}/10`; $("r-time").textContent=fmt(elapsed);
+  lastRun={name:player,score,time:elapsed,at:Date.now()};
+  let board=[]; try{ board=JSON.parse(localStorage.getItem("thaki-board")||"[]"); }catch(e){}
+  board.push(lastRun); board.sort((a,b)=>b.score-a.score||a.time-b.time);
+  try{ localStorage.setItem("thaki-board",JSON.stringify(board.slice(0,20))); }catch(e){}
+  drawBoard(board.slice(0,5));
+  show("s-result");
+  if(score>=8){ confetti(90); beep([523,659,784,1046],.12); } else if(score<4){ beep([392,330,262,196],.16,"triangle"); } else beep([523,659],.12);
+}
+
+function drawBoard(list){
+  const ol=$("board"); ol.innerHTML="";
+  const medals=["🥇","🥈","🥉","4","5"];
+  list.forEach((r,i)=>{
+    const li=document.createElement("li"); if(r.at===lastRun.at) li.classList.add("me");
+    const a=document.createElement("span"); a.textContent=`${medals[i]}  ${r.name}`;
+    const b=document.createElement("span"); b.textContent=`${r.score}/10 · ${fmt(r.time)}`;
+    li.append(a,b); ol.appendChild(li);
+  });
+}
+
+$("again").onclick=()=>start();
+$("share").onclick=async()=>{
+  const rank=RANKS.find(r=>score>=r.min);
+  const text=`${rank.e} أنا ${player} وطلعت «${rank.t}» في تحدي ذكي ولا عبيط؟\nجبت ${score}/10 في ${fmt(elapsed)} ⏱️\nتقدر تغلبني؟ 👇\n${location.href.split("#")[0]}`;
+  try{ if(navigator.share){ await navigator.share({text}); return; } await navigator.clipboard.writeText(text); toast("انسخ النص… الحين الصقه لربعك 😎"); }
+  catch(e){ toast("ما قدرت أشارك 😅"); }
+};
+function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("on"); setTimeout(()=>t.classList.remove("on"),2200); }
+
+function confetti(n){
+  const cols=["#FF5C8A","#1EC8A5","#5AB8FF","#FF8A3D","#FFFDF5"];
+  for(let i=0;i<n;i++){
+    const c=document.createElement("i"); c.className="cf";
+    c.style.left=Math.random()*100+"vw"; c.style.background=cols[i%cols.length];
+    c.style.animation=`fall ${1.4+Math.random()*1.6}s ${Math.random()*.3}s cubic-bezier(.3,.6,.6,1) forwards`;
+    document.body.appendChild(c); setTimeout(()=>c.remove(),3500);
+  }
+}
+</script>
+</body>
+</html>
